@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080812">
+    <meta name="description" content="NOVA AI helps you create product descriptions and SEO content.">
+    <title>NOVA AI — Create. Optimize. Grow.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="brand">
+        <span class="brand-mark">N</span>
+        <span>NOVA <b>AI</b></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="#generator">Create</a>
+    </nav>
+
+    <a href="#generator" class="nav-cta">Get Started <span>→</span></a>
+</header>
+
+<main>
+    <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                YOUR CREATIVE WORKSPACE
+            </div>
+
+            <h1>NOVA <span>AI</span></h1>
+            <h2>Create. Optimize. <span>Grow.</span></h2>
+
+            <p class="hero-description">
+                Create product descriptions, explore SEO content,
+                and make your creative workflow simpler with NOVA AI.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#generator" class="primary-button">
+                    ✦ Start Creating <span>→</span>
+                </a>
+                <a href="#tools" class="secondary-button">Explore Tools</a>
+            </div>
+
+            <p class="hero-note">✦ Simple tools. Clear results. Your ideas.</p>
+        </div>
+
+        <div class="preview-wrap">
+            <div class="glow-orbit"></div>
+            <div class="preview-window">
+                <div class="preview-topbar">
+                    <div class="preview-brand"><span>N</span> NOVA AI</div>
+                    <span class="preview-status">● Workspace</span>
+                </div>
+
+                <div class="preview-content">
+                    <aside class="preview-sidebar">
+                        <div class="preview-nav selected">⌂ Dashboard</div>
+                        <div class="preview-nav">✦ Generator</div>
+                        <div class="preview-nav">⌕ SEO Tools</div>
+                        <div class="preview-nav">▥ Analytics</div>
+                        <div class="preview-nav">⚙ Settings</div>
+                    </aside>
+
+                    <div class="preview-main">
+                        <p class="preview-small">YOUR CREATIVE WORKSPACE</p>
+                        <h3>Make something<br><span>extraordinary.</span></h3>
+
+                        <div class="preview-input">
+                            <span>✦</span>
+                            What would you like to create?
+                            <b>→</b>
+                        </div>
+
+                        <div class="preview-cards">
+                            <div><span>▣</span><b>Product</b><small>Descriptions</small></div>
+                            <div><span>⌕</span><b>SEO</b><small>Content tools</small></div>
+                            <div><span>✧</span><b>Creative</b><small>Workspace</small></div>
+                        </div>
+
+                        <div class="preview-bottom">
+                            <span>✦ NOVA AI</span>
+                            <span>CREATE YOUR NEXT IDEA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-strip section-wrap" id="tools">
+        <article class="feature-card">
+            <span class="feature-icon purple">✦</span>
+            <div><h3>Product Generator</h3><p>Create product descriptions</p></div>
+        </article>
+        <article class="feature-card">
+            <span class="feature-icon green">↗</span>
+            <div><h3>SEO Content</h3><p>Build useful SEO text</p></div>
+        </article>
+        <article class="feature-card">
+            <span class="feature-icon gold">◇</span>
+            <div><h3>Clean Workspace</h3><p>Keep your workflow simple</p></div>
+        </article>
+        <article class="feature-card">
+            <span class="feature-icon blue">⚡</span>
+            <div><h3>Easy Exports</h3><p>Copy and download results</p></div>
+        </article>
+    </section>
+
+    <section class="generator-section section-wrap" id="generator">
+        <div class="section-heading">
+            <div class="eyebrow"><span class="live-dot"></span> NOVA AI GENERATOR</div>
+            <h2>Turn product details into <span>great content.</span></h2>
+            <p>Enter your product information and generate three content variations.</p>
+        </div>
+
+        <div class="workspace">
+            <section class="panel input-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">01 / INPUT</span>
+                        <h3>Product details</h3>
+                    </div>
+                    <span class="panel-symbol">✦</span>
+                </div>
+
+                <form id="productForm">
+                    <label for="productName">Product name</label>
+                    <input id="productName" name="name" type="text"
+                           placeholder="e.g. Wireless Headphones" maxlength="100" required>
+
+                    <label for="productDetails">Product features</label>
+                    <textarea id="productDetails" name="details" rows="5"
+                              placeholder="Bluetooth, noise cancellation, 30-hour battery..."
+                              maxlength="2000" required></textarea>
+                    <p class="field-hint">Separate features with commas.</p>
+
+                    <label for="tone">Writing tone</label>
+                    <select id="tone" name="tone">
+                        <option>Professional</option>
+                        <option>Creative</option>
+                        <option>Luxury</option>
+                        <option>Friendly</option>
+                        <option>Persuasive</option>
+                    </select>
+
+                    <label for="platform">Platform</label>
+                    <select id="platform" name="platform">
+                        <option>General</option>
+                        <option>Amazon</option>
+                        <option>Shopify</option>
+                        <option>Instagram</option>
+                    </select>
+
+                    <label for="keywords">Additional keywords <span>(optional)</span></label>
+                    <input id="keywords" name="keywords" type="text"
+                           placeholder="e.g. wireless audio, headphones">
+
+                    <button type="submit" id="generateBtn" class="generate-button">
+                        <span>✦ Generate Content</span><span>→</span>
+                    </button>
+                    <p id="message" class="message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="panel output-panel" id="results">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-kicker">02 / OUTPUT</span>
+                        <h3>Your creations</h3>
+                    </div>
+                    <span class="output-count">3 VERSIONS</span>
+                </div>
+
+                <div id="placeholder" class="placeholder">
+                    <div class="placeholder-icon">✧</div>
+                    <h3>Your content will appear here</h3>
+                    <p>Complete the product details and select Generate Content to get started.</p>
+                </div>
+
+                <div id="resultsContainer" class="results-container"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+        <div>
+            <div class="eyebrow"><span class="live-dot"></span> ABOUT NOVA</div>
+            <h2>A simpler way to <span>create.</span></h2>
+        </div>
+        <p>
+            NOVA AI is a growing creative toolkit designed to help make
+            product content easier to prepare, organize, and use.
+        </p>
+    </section>
+</main>
+
+<footer class="footer section-wrap">
+    <a href="#" class="brand"><span class="brand-mark">N</span><span>NOVA <b>AI</b></span></a>
+    <p>© 2026 NOVA AI. Built for creative ideas.</p>
+    <a href="#home">Back to top ↑</a>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
