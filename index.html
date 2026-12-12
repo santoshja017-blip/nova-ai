@@ -2,216 +2,1165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080812">
-    <meta name="description" content="NOVA AI helps you create product descriptions and SEO content.">
-    <title>NOVA AI — Create. Optimize. Grow.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8ff">
+
+  <title>NOVA AI — Agency Campaign Studio</title>
+  <meta name="description" content="Create SEO copy, campaign content and social media content with NOVA AI.">
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){
+    w[l]=w[l]||[];
+    w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;
+    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PGMQMH9H');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:#11132f;
+      --muted:#747891;
+      --purple:#9025ed;
+      --blue:#2879f6;
+      --line:#e8e5f7;
+      --white:#ffffff;
+      --bg:#f7f8ff;
+      --gradient:linear-gradient(110deg,#a326ec,#286ff5);
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      font-family:'DM Sans',sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    a {
+      text-decoration:none;
+      color:inherit;
+    }
+
+    button {
+      font-family:inherit;
+      cursor:pointer;
+    }
+
+    .container {
+      width:min(1160px,92%);
+      margin:auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height:76px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .logo {
+      font-size:27px;
+      font-weight:800;
+      letter-spacing:-1.5px;
+      background:var(--gradient);
+      background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+color: transparent;:text;
+      color:transparent;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:27px;
+      font-size:14px;
+      font-weight:600;
+      color:#555a75;
+    }
+
+    .nav-links a:hover {
+      color:var(--purple);
+    }
+
+    .nav-actions {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .login-button,
+    .logout-button {
+      border:1px solid var(--line);
+      padding:10px 18px;
+      border-radius:12px;
+      background:white;
+      font-weight:700;
+      color:var(--ink);
+      font-size:13px;
+    }
+
+    .login-button:hover,
+    .logout-button:hover {
+      border-color:var(--purple);
+      color:var(--purple);
+    }
+
+    .account-area {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .account-profile {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .account-avatar {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #e5d5ff;
+    }
+
+    .account-name {
+      max-width:130px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding:95px 0 85px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 85% 20%,#e9e3ff 0,transparent 32%),
+        radial-gradient(circle at 10% 80%,#e6f0ff 0,transparent 35%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      align-items:center;
+      gap:55px;
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border:1px solid #e5d6ff;
+      background:#f1eaff;
+      color:#8125d5;
+      border-radius:30px;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:23px;
+    }
+
+    .hero h1 {
+      font-size:clamp(42px,5.5vw,67px);
+      line-height:1.08;
+      letter-spacing:-3px;
+      font-weight:800;
+      margin-bottom:22px;
+    }
+
+    .gradient-text {
+      background:var(--gradient);
+      background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+color: transparent;:text;
+      color:transparent;
+    }
+
+    .hero-description {
+      max-width:520px;
+      color:var(--muted);
+      font-size:17px;
+      margin-bottom:30px;
+    }
+
+    .hero-buttons {
+      display:flex;
+      flex-wrap:wrap;
+      gap:13px;
+    }
+
+    .primary-button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:0;
+      background:var(--gradient);
+      color:white;
+      padding:14px 23px;
+      border-radius:13px;
+      font-size:14px;
+      font-weight:800;
+      box-shadow:0 10px 25px #8e48e533;
+    }
+
+    .primary-button:hover {
+      transform:translateY(-2px);
+      box-shadow:0 13px 30px #8e48e544;
+    }
+
+    .secondary-button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:white;
+      border:1px solid var(--line);
+      padding:14px 23px;
+      border-radius:13px;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .hero-visual {
+      position:relative;
+      min-height:370px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .visual-card {
+      width:100%;
+      max-width:470px;
+      background:white;
+      padding:25px;
+      border-radius:25px;
+      border:1px solid #ece8fa;
+      box-shadow:0 25px 70px #34336c18;
+      transform:rotate(-2deg);
+    }
+
+    .visual-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:22px;
+    }
+
+    .visual-title {
+      font-weight:800;
+      font-size:16px;
+    }
+
+    .live-label {
+      background:#e7f9ef;
+      color:#168b50;
+      padding:5px 10px;
+      border-radius:20px;
+      font-size:10px;
+      font-weight:800;
+    }
+
+    .mock-line {
+      height:11px;
+      background:#f0eef8;
+      border-radius:20px;
+      margin:12px 0;
+    }
+
+    .mock-line.short {
+      width:55%;
+    }
+
+    .mock-line.medium {
+      width:78%;
+    }
+
+    .mock-box {
+      background:linear-gradient(120deg,#f5eaff,#edf3ff);
+      padding:20px;
+      border-radius:15px;
+      margin-top:20px;
+    }
+
+    .mock-box strong {
+      display:block;
+      margin-bottom:8px;
+      color:#8125d5;
+    }
+
+    .mock-icons {
+      display:flex;
+      justify-content:space-around;
+      margin-top:25px;
+      font-size:25px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      padding:85px 0;
+    }
+
+    .section-heading {
+      text-align:center;
+      max-width:650px;
+      margin:0 auto 45px;
+    }
+
+    .section-heading span {
+      color:var(--purple);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .section-heading h2 {
+      font-size:clamp(29px,4vw,43px);
+      letter-spacing:-1.6px;
+      line-height:1.2;
+      margin:12px 0;
+    }
+
+    .section-heading p {
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* FEATURES */
+
+    .features-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .feature-card {
+      background:white;
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      transition:.25s;
+    }
+
+    .feature-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 15px 35px #302b6710;
+    }
+
+    .feature-icon {
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:#f0e8ff;
+      font-size:22px;
+      margin-bottom:18px;
+    }
+
+    .feature-card h3 {
+      font-size:18px;
+      margin-bottom:9px;
+    }
+
+    .feature-card p {
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* GENERATOR */
+
+    .generator-section {
+      background:#f0efff;
+    }
+
+    .generator-card {
+      max-width:900px;
+      margin:auto;
+      background:white;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:35px;
+      box-shadow:0 20px 60px #3b32840b;
+    }
+
+    .generator-heading {
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .generator-heading h2 {
+      font-size:30px;
+      letter-spacing:-1px;
+    }
+
+    .generator-heading p {
+      color:var(--muted);
+      font-size:14px;
+      margin-top:7px;
+    }
+
+    .form-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:19px;
+    }
+
+    .form-group {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .form-group.full {
+      grid-column:1/-1;
+    }
+
+    .form-group label {
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #e3e1ee;
+      border-radius:11px;
+      background:#fcfcff;
+      color:var(--ink);
+      font-family:inherit;
+      font-size:13px;
+      outline:none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color:var(--purple);
+      box-shadow:0 0 0 3px #9025ed13;
+    }
+
+    .form-group textarea {
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .generate-button {
+      width:100%;
+      margin-top:25px;
+      padding:16px;
+      border:0;
+      border-radius:12px;
+      background:var(--gradient);
+      color:white;
+      font-size:15px;
+      font-weight:800;
+      box-shadow:0 10px 25px #8e48e52c;
+    }
+
+    .generate-button:hover {
+      opacity:.94;
+      transform:translateY(-1px);
+    }
+
+    /* RESULTS */
+
+    .results {
+      margin-top:30px;
+      padding:25px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fcfbff;
+    }
+
+    .results h3 {
+      font-size:20px;
+      margin-bottom:15px;
+    }
+
+    .result-content {
+      white-space:pre-wrap;
+      color:#555a75;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* PLANS */
+
+    .plans-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .plan-card {
+      background:white;
+      border:1px solid var(--line);
+      padding:30px;
+      border-radius:20px;
+      position:relative;
+    }
+
+    .plan-card.popular {
+      border:2px solid var(--purple);
+      box-shadow:0 15px 40px #9025ed12;
+    }
+
+    .popular-label {
+      position:absolute;
+      right:18px;
+      top:17px;
+      color:#8125d5;
+      background:#f1eaff;
+      font-size:10px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:20px;
+    }
+
+    .plan-card h3 {
+      font-size:20px;
+      margin-bottom:8px;
+    }
+
+    .plan-price {
+      font-size:35px;
+      font-weight:800;
+      letter-spacing:-1px;
+      margin:12px 0;
+    }
+
+    .plan-price small {
+      font-size:12px;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    .plan-card p {
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:20px;
+    }
+
+    .plan-card ul {
+      list-style:none;
+      margin-bottom:25px;
+    }
+
+    .plan-card li {
+      font-size:13px;
+      padding:8px 0;
+      color:#555a75;
+      border-bottom:1px solid #f0eff7;
+    }
+
+    .plan-card li::before {
+      content:"✓";
+      color:#8125d5;
+      font-weight:800;
+      margin-right:9px;
+    }
+
+    .plan-button {
+      display:block;
+      text-align:center;
+      padding:13px;
+      border-radius:11px;
+      border:1px solid var(--line);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .plan-button.primary {
+      background:var(--gradient);
+      color:white;
+      border:0;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:25px;
+      padding:45px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:35px;
+      align-items:center;
+    }
+
+    .about-box h2 {
+      font-size:34px;
+      line-height:1.2;
+      letter-spacing:-1px;
+      margin-bottom:15px;
+    }
+
+    .about-box p {
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .about-highlight {
+      background:linear-gradient(135deg,#f2eaff,#edf3ff);
+      padding:30px;
+      border-radius:18px;
+      text-align:center;
+    }
+
+    .about-highlight strong {
+      display:block;
+      font-size:28px;
+      background:var(--gradient);
+      background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+color: transparent;p:text;
+      color:transparent;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background:#11132f;
+      color:white;
+      padding:45px 0 25px;
+    }
+
+    .footer-inner {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+      padding-bottom:25px;
+    }
+
+    .footer-logo {
+      font-size:25px;
+      font-weight:800;
+    }
+
+    .footer-links {
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      font-size:13px;
+      color:#c6c7dc;
+    }
+
+    .footer-bottom {
+      border-top:1px solid #30324c;
+      padding-top:20px;
+      color:#a5a7c1;
+      font-size:12px;
+      text-align:center;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:850px) {
+      .hero-grid {
+        grid-template-columns:1fr;
+      }
+
+      .hero-visual {
+        min-height:300px;
+      }
+
+      .features-grid,
+      .plans-grid {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .nav-links {
+        display:none;
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding:65px 0;
+      }
+
+      .hero h1 {
+        letter-spacing:-2px;
+      }
+
+      .features-grid,
+      .plans-grid,
+      .form-grid,
+      .about-box {
+        grid-template-columns:1fr;
+      }
+
+      .generator-card {
+        padding:22px 17px;
+      }
+
+      .about-box {
+        padding:25px;
+      }
+
+      .account-name {
+        display:none;
+      }
+
+      .nav-inner {
+        min-height:68px;
+      }
+
+      .section {
+        padding:65px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="navbar">
-    <a href="#" class="brand">
-        <span class="brand-mark">N</span>
-        <span>NOVA <b>AI</b></span>
-    </a>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGMQMH9H"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
 
-    <nav class="nav-links">
-        <a href="#home" class="active">Home</a>
-        <a href="#tools">Tools</a>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a href="/" class="logo">NOVA AI.</a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#generator">Generator</a>
+        <a href="#plans">Plans</a>
         <a href="#about">About</a>
-        <a href="#generator">Create</a>
-    </nav>
+      </nav>
 
-    <a href="#generator" class="nav-cta">Get Started <span>→</span></a>
-</header>
-
-<main>
-    <section class="hero section-wrap" id="home">
-        <div class="hero-copy">
-            <div class="eyebrow">
-                <span class="live-dot"></span>
-                YOUR CREATIVE WORKSPACE
-            </div>
-
-            <h1>NOVA <span>AI</span></h1>
-            <h2>Create. Optimize. <span>Grow.</span></h2>
-
-            <p class="hero-description">
-                Create product descriptions, explore SEO content,
-                and make your creative workflow simpler with NOVA AI.
-            </p>
-
-            <div class="hero-actions">
-                <a href="#generator" class="primary-button">
-                    ✦ Start Creating <span>→</span>
-                </a>
-                <a href="#tools" class="secondary-button">Explore Tools</a>
-            </div>
-
-            <p class="hero-note">✦ Simple tools. Clear results. Your ideas.</p>
+      <div class="nav-actions">
+        <div class="account-area" id="accountArea">
+          <a href="/login" class="login-button">Login</a>
         </div>
+      </div>
 
-        <div class="preview-wrap">
-            <div class="glow-orbit"></div>
-            <div class="preview-window">
-                <div class="preview-topbar">
-                    <div class="preview-brand"><span>N</span> NOVA AI</div>
-                    <span class="preview-status">● Workspace</span>
-                </div>
+    </div>
+  </header>
 
-                <div class="preview-content">
-                    <aside class="preview-sidebar">
-                        <div class="preview-nav selected">⌂ Dashboard</div>
-                        <div class="preview-nav">✦ Generator</div>
-                        <div class="preview-nav">⌕ SEO Tools</div>
-                        <div class="preview-nav">▥ Analytics</div>
-                        <div class="preview-nav">⚙ Settings</div>
-                    </aside>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
 
-                    <div class="preview-main">
-                        <p class="preview-small">YOUR CREATIVE WORKSPACE</p>
-                        <h3>Make something<br><span>extraordinary.</span></h3>
+      <div>
+        <div class="eyebrow">✦ AI-POWERED CAMPAIGN STUDIO</div>
 
-                        <div class="preview-input">
-                            <span>✦</span>
-                            What would you like to create?
-                            <b>→</b>
-                        </div>
+        <h1>
+          Create better campaigns.
+          <span class="gradient-text">Grow faster.</span>
+        </h1>
 
-                        <div class="preview-cards">
-                            <div><span>▣</span><b>Product</b><small>Descriptions</small></div>
-                            <div><span>⌕</span><b>SEO</b><small>Content tools</small></div>
-                            <div><span>✧</span><b>Creative</b><small>Workspace</small></div>
-                        </div>
-
-                        <div class="preview-bottom">
-                            <span>✦ NOVA AI</span>
-                            <span>CREATE YOUR NEXT IDEA</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="feature-strip section-wrap" id="tools">
-        <article class="feature-card">
-            <span class="feature-icon purple">✦</span>
-            <div><h3>Product Generator</h3><p>Create product descriptions</p></div>
-        </article>
-        <article class="feature-card">
-            <span class="feature-icon green">↗</span>
-            <div><h3>SEO Content</h3><p>Build useful SEO text</p></div>
-        </article>
-        <article class="feature-card">
-            <span class="feature-icon gold">◇</span>
-            <div><h3>Clean Workspace</h3><p>Keep your workflow simple</p></div>
-        </article>
-        <article class="feature-card">
-            <span class="feature-icon blue">⚡</span>
-            <div><h3>Easy Exports</h3><p>Copy and download results</p></div>
-        </article>
-    </section>
-
-    <section class="generator-section section-wrap" id="generator">
-        <div class="section-heading">
-            <div class="eyebrow"><span class="live-dot"></span> NOVA AI GENERATOR</div>
-            <h2>Turn product details into <span>great content.</span></h2>
-            <p>Enter your product information and generate three content variations.</p>
-        </div>
-
-        <div class="workspace">
-            <section class="panel input-panel">
-                <div class="panel-heading">
-                    <div>
-                        <span class="panel-kicker">01 / INPUT</span>
-                        <h3>Product details</h3>
-                    </div>
-                    <span class="panel-symbol">✦</span>
-                </div>
-
-                <form id="productForm">
-                    <label for="productName">Product name</label>
-                    <input id="productName" name="name" type="text"
-                           placeholder="e.g. Wireless Headphones" maxlength="100" required>
-
-                    <label for="productDetails">Product features</label>
-                    <textarea id="productDetails" name="details" rows="5"
-                              placeholder="Bluetooth, noise cancellation, 30-hour battery..."
-                              maxlength="2000" required></textarea>
-                    <p class="field-hint">Separate features with commas.</p>
-
-                    <label for="tone">Writing tone</label>
-                    <select id="tone" name="tone">
-                        <option>Professional</option>
-                        <option>Creative</option>
-                        <option>Luxury</option>
-                        <option>Friendly</option>
-                        <option>Persuasive</option>
-                    </select>
-
-                    <label for="platform">Platform</label>
-                    <select id="platform" name="platform">
-                        <option>General</option>
-                        <option>Amazon</option>
-                        <option>Shopify</option>
-                        <option>Instagram</option>
-                    </select>
-
-                    <label for="keywords">Additional keywords <span>(optional)</span></label>
-                    <input id="keywords" name="keywords" type="text"
-                           placeholder="e.g. wireless audio, headphones">
-
-                    <button type="submit" id="generateBtn" class="generate-button">
-                        <span>✦ Generate Content</span><span>→</span>
-                    </button>
-                    <p id="message" class="message" role="status" aria-live="polite"></p>
-                </form>
-            </section>
-
-            <section class="panel output-panel" id="results">
-                <div class="panel-heading">
-                    <div>
-                        <span class="panel-kicker">02 / OUTPUT</span>
-                        <h3>Your creations</h3>
-                    </div>
-                    <span class="output-count">3 VERSIONS</span>
-                </div>
-
-                <div id="placeholder" class="placeholder">
-                    <div class="placeholder-icon">✧</div>
-                    <h3>Your content will appear here</h3>
-                    <p>Complete the product details and select Generate Content to get started.</p>
-                </div>
-
-                <div id="resultsContainer" class="results-container"></div>
-            </section>
-        </div>
-    </section>
-
-    <section class="about-section section-wrap" id="about">
-        <div>
-            <div class="eyebrow"><span class="live-dot"></span> ABOUT NOVA</div>
-            <h2>A simpler way to <span>create.</span></h2>
-        </div>
-        <p>
-            NOVA AI is a growing creative toolkit designed to help make
-            product content easier to prepare, organize, and use.
+        <p class="hero-description">
+          NOVA AI helps digital marketing agencies create campaign content,
+          SEO copy and social media content from one simple workspace.
         </p>
-    </section>
-</main>
 
-<footer class="footer section-wrap">
-    <a href="#" class="brand"><span class="brand-mark">N</span><span>NOVA <b>AI</b></span></a>
-    <p>© 2026 NOVA AI. Built for creative ideas.</p>
-    <a href="#home">Back to top ↑</a>
-</footer>
+        <div class="hero-buttons">
+          <a href="#generator" class="primary-button">Start Creating →</a>
+          <a href="#features" class="secondary-button">Explore Features</a>
+        </div>
+      </div>
 
-<script src="/script.js"></script>
+      <div class="hero-visual">
+        <div class="visual-card">
+
+          <div class="visual-top">
+            <div class="visual-title">NOVA Campaign Studio</div>
+            <div class="live-label">READY TO CREATE</div>
+          </div>
+
+          <div class="mock-line medium"></div>
+          <div class="mock-line"></div>
+          <div class="mock-line short"></div>
+
+          <div class="mock-box">
+            <strong>✦ Campaign content</strong>
+            Create engaging marketing content for your next campaign.
+            <div class="mock-line medium"></div>
+            <div class="mock-line short"></div>
+          </div>
+
+          <div class="mock-icons">
+            <span>◎</span>
+            <span>▶</span>
+            <span>G</span>
+            <span>in</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+
+      <div class="section-heading">
+        <span>WHAT NOVA OFFERS</span>
+        <h2>Everything you need to create campaigns</h2>
+        <p>A simple workspace for planning and creating marketing content.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Campaign Content</h3>
+          <p>Create structured campaign copy based on your brand, audience and marketing goal.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⌕</div>
+          <h3>SEO Copy</h3>
+          <p>Generate SEO titles, meta descriptions and keyword-focused content.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">◎</div>
+          <h3>Social Media Content</h3>
+          <p>Prepare content for platforms such as Instagram, Facebook and LinkedIn.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✎</div>
+          <h3>Brand Writing Styles</h3>
+          <p>Choose a writing style that matches your brand communication.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Multiple Campaign Goals</h3>
+          <p>Work on awareness, promotion, traffic, leads and sales campaigns.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⇩</div>
+          <h3>Easy Export</h3>
+          <p>Copy your generated content or download it as a text file.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section class="section generator-section" id="generator">
+    <div class="container">
+
+      <div class="section-heading">
+        <span>CREATE WITH NOVA</span>
+        <h2>Your campaign starts here</h2>
+        <p>Enter your campaign details and create a content pack.</p>
+      </div>
+
+      <div class="generator-card">
+
+        <div class="generator-heading">
+          <h2>Campaign Generator</h2>
+          <p>Complete the details below to prepare your campaign content.</p>
+        </div>
+
+        <form id="campaignForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="client">Client / Brand name</label>
+              <input id="client" name="client" type="text" placeholder="e.g. Fashion Hub" required>
+            </div>
+
+            <div class="form-group">
+              <label for="goal">Campaign goal</label>
+              <select id="goal" name="goal" required>
+                <option value="Brand awareness">Brand awareness</option>
+                <option value="Product promotion">Product promotion</option>
+                <option value="Website traffic">Website traffic</option>
+                <option value="Lead generation">Lead generation</option>
+                <option value="Sales">Sales</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="audience">Target audience</label>
+              <input id="audience" name="audience" type="text" placeholder="e.g. Young professionals" required>
+            </div>
+
+            <div class="form-group">
+              <label for="platform">Campaign platform</label>
+              <select id="platform" name="platform">
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Google">Google</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="product">Product / Service</label>
+              <input id="product" name="product" type="text" placeholder="e.g. Wireless headphones" required>
+            </div>
+
+            <div class="form-group">
+              <label for="style">Brand writing style</label>
+              <select id="style" name="style">
+                <option value="Professional">Professional</option>
+                <option value="Creative">Creative</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Friendly">Friendly</option>
+                <option value="Persuasive">Persuasive</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="details">Campaign details</label>
+              <textarea id="details" name="details" placeholder="Describe the product, service, benefits and important details..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="keywords">SEO keywords</label>
+              <input id="keywords" name="keywords" type="text" placeholder="e.g. wireless headphones, Bluetooth audio">
+            </div>
+
+          </div>
+
+          <button type="submit" class="generate-button" id="generateButton">
+            ✦ Generate Campaign Pack
+          </button>
+
+        </form>
+
+        <div id="results" class="results" hidden>
+          <h3>Your Campaign Results</h3>
+          <div id="resultContent" class="result-content"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="section" id="plans">
+    <div class="container">
+
+      <div class="section-heading">
+        <span>SIMPLE PLANS</span>
+        <h2>Choose your NOVA experience</h2>
+        <p>Start with the free experience and explore more as your needs grow.</p>
+      </div>
+
+      <div class="plans-grid">
+
+        <div class="plan-card">
+          <h3>Free</h3>
+          <p>Explore the NOVA campaign studio.</p>
+          <div class="plan-price">₹0 <small>/ free</small></div>
+          <ul>
+            <li>Campaign generator access</li>
+            <li>SEO content generation</li>
+            <li>Social media content</li>
+            <li>Copy generated content</li>
+          </ul>
+          <a href="#generator" class="plan-button">Get Started</a>
+        </div>
+
+        <div class="plan-card popular">
+          <div class="popular-label">POPULAR</div>
+          <h3>Pro</h3>
+          <p>For growing marketing workflows.</p>
+          <div class="plan-price">Coming soon</div>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Expanded campaign tools</li>
+            <li>Advanced content workflows</li>
+            <li>More export options</li>
+          </ul>
+          <a href="/login" class="plan-button primary">Login to NOVA</a>
+        </div>
+
+        <div class="plan-card">
+          <h3>Premium</h3>
+          <p>For advanced agency workflows.</p>
+          <div class="plan-price">Coming soon</div>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Expanded workspace</li>
+            <li>Advanced agency features</li>
+            <li>Priority feature access</li>
+          </ul>
+          <a href="/login" class="plan-button">Explore Premium</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+
+      <div class="about-box">
+
+        <div>
+          <span class="gradient-text"><strong>ABOUT NOVA AI</strong></span>
+          <h2>Make your marketing workflow simpler.</h2>
+          <p>
+            NOVA AI is a campaign content workspace designed to help digital
+            marketing agencies organize campaign details and create useful
+            marketing copy in one place.
+          </p>
+        </div>
+
+        <div class="about-highlight">
+          <strong>CREATE.</strong>
+          <strong>IMPROVE.</strong>
+          <strong>GROW.</strong>
+          <p>Your ideas, organized in one workspace.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-inner">
+        <div class="footer-logo">NOVA AI.</div>
+
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#generator">Generator</a>
+          <a href="#plans">Plans</a>
+          <a href="#about">About</a>
+          <a href="/login">Login</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 NOVA AI. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- GOOGLE ACCOUNT DISPLAY -->
+  <script>
+    async function loadAccount() {
+      const accountArea = document.getElementById("accountArea");
+
+      try {
+        const response = await fetch("/api/user", {
+          method: "GET",
+          credentials: "same-origin",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("Could not load account");
+        }
+
+        const user = await response.json();
+
+        if (user.logged_in) {
+          const profile = document.createElement("div");
+          profile.className = "account-profile";
+
+          if (user.picture) {
+            const avatar = document.createElement("img");
+            avatar.className = "account-avatar";
+            avatar.src = user.picture;
+            avatar.alt = "Profile";
+            profile.appendChild(avatar);
+          }
+
+          const name = document.createElement("span");
+          name.className = "account-name";
+          name.textContent = user.name || "My Account";
+          profile.appendChild(name);
+
+          const logout = document.createElement("a");
+          logout.className = "logout-button";
+          logout.href = "/logout";
+          logout.textContent = "Logout";
+
+          accountArea.replaceChildren(profile, logout);
+
+        } else {
+          accountArea.innerHTML =
+            '<a href="/login" class="login-button">Login</a>';
+        }
+
+      } catch (error) {
+        console.error("Account loading error:", error);
+        accountArea.innerHTML =
+          '<a href="/login" class="login-button">Login</a>';
+      }
+    }
+
+    loadAccount();
+  </script>
+
+  <!-- CAMPAIGN GENERATOR SCRIPT -->
+  <script src="/script.js"></script>
+
 </body>
 </html>
