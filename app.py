@@ -1,313 +1,326 @@
 
-from flask import Flask, request, jsonify, send_from_directory
-from pathlib import Path
+import os
 import re
-from spellchecker import SpellChecker
 
-app = Flask(__name__)
-BASE_DIR = Path(__file__).resolve().parent
+from dotenv import load_dotenv
+from flask import (
+    Flask,
+    request,
+    jsonify,
+    send_from_directory,
+    redirect,
+    url_for,
+    session
+)
+from authlib.integrations.flask_client import OAuth
 
-# SPELL CHECKER
-spell = SpellChecker()
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
 
-CUSTOM_WORDS = {
-    "bluetooth", "wifi", "wi-fi", "usb", "oled",
-    "amoled", "led", "lcd", "iphone", "android",
-    "laptop", "smartphone", "earbuds", "headphones",
-    "cancellation", "cancelation", "wireless", "battery",
-    "audio", "mah", "gb", "tb", "hd", "uhd",
-    "shopify", "instagram", "amazon"
-}
+load_dotenv()
 
-spell.word_frequency.load_words(CUSTOM_WORDS)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Known corrections for common product terminology.
-FIXES = {
-    "cancelation": "cancellation",
-    "bluetooth": "Bluetooth",
-    "wirless": "wireless",
-    "batterry": "battery",
-    "batery": "battery",
-    "headfone": "headphone",
-    "headfones": "headphones",
-    "noice": "noise",
-    "cancellaton": "cancellation"
-}
+app = Flask(
+    __name__,
+    static_folder=None
+)
 
+app.secret_key = os.environ.get("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY is missing from environment variables.")
+
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+)
+
+# --------------------------------------------------
+# GOOGLE OAUTH
+# --------------------------------------------------
+
+oauth = OAuth(app)
+
+google = oauth.register(
+    name="google",
+    client_id=os.environ.get("GOOGLE_CLIENT_ID"),
+    client_secret=os.environ.get("GOOGLE_CLIENT_SECRET"),
+    server_metadata_url=(
+        "https://accounts.google.com/.well-known/openid-configuration"
+    ),
+    client_kwargs={
+        "scope": "openid email profile"
+    }
+)
+
+# --------------------------------------------------
+# WEBSITE ROUTES
+# --------------------------------------------------
 
 @app.route("/")
 def home():
     return send_from_directory(BASE_DIR, "index.html")
 
 
+@app.route("/login")
+def login():
+    return send_from_directory(BASE_DIR, "login.html")
+
+
+@app.route("/login/google")
+def google_login():
+
+    if not os.environ.get("GOOGLE_CLIENT_ID") or not os.environ.get("GOOGLE_CLIENT_SECRET"):
+        return "Google sign-in is not configured.", 503
+
+    redirect_uri = url_for(
+        "google_callback",
+        _external=True
+    )
+
+    return google.authorize_redirect(redirect_uri)
+
+
+@app.route("/auth/google/callback")
+def google_callback():
+
+    try:
+        token = google.authorize_access_token()
+
+        user_info = token.get("userinfo")
+
+        if not user_info:
+            return "Google account information could not be verified.", 403
+
+        if not user_info.get("email_verified"):
+            return "Please use a verified Google account.", 403
+
+        session.clear()
+
+        session["user"] = {
+            "name": user_info.get("name"),
+            "email": user_info.get("email"),
+            "picture": user_info.get("picture")
+        }
+
+        return redirect("/")
+
+    except Exception as error:
+        app.logger.exception("Google login failed")
+        return "Google sign-in failed. Please check the OAuth configuration.", 500
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")
+
+
+# --------------------------------------------------
+# ACCOUNT API
+# --------------------------------------------------
+
+@app.route("/api/user")
+def api_user():
+
+    user = session.get("user")
+
+    if not user:
+        return jsonify({
+            "logged_in": False
+        })
+
+    return jsonify({
+        "logged_in": True,
+        "name": user.get("name"),
+        "email": user.get("email"),
+        "picture": user.get("picture")
+    })
+
+
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
+
 @app.route("/style.css")
-def style():
+def style_css():
     return send_from_directory(BASE_DIR, "style.css")
 
 
 @app.route("/script.js")
-def script():
+def script_js():
     return send_from_directory(BASE_DIR, "script.js")
 
 
+# --------------------------------------------------
+# CAMPAIGN GENERATOR
+# --------------------------------------------------
+
 def clean_text(value):
-    if not isinstance(value, str):
-        return ""
-    return re.sub(r"\s+", " ", value).strip()
-
-
-def correct_spelling(text):
-    if not text:
-        return text
-
-    def correct_word(match):
-        word = match.group(0)
-        lower = word.lower()
-
-        # Apply known product spelling corrections.
-        if lower in FIXES:
-            corrected = FIXES[lower]
-            return corrected.capitalize() if word[0].isupper() else corrected
-
-        if len(lower) <= 2 or lower in CUSTOM_WORDS:
-            return word
-
-        if lower in spell:
-            return word
-
-        suggestion = spell.correction(lower)
-
-        if not suggestion:
-            return word
-
-        # Avoid uncertain corrections.
-        if len(lower) - len(suggestion) > 1:
-            return word
-
-        if word[0].isupper():
-            return suggestion.capitalize()
-
-        return suggestion
-
-    return re.sub(r"[A-Za-z]+", correct_word, text)
-
-
-def extract_features(details, keywords):
-    combined = []
-    sources = [details]
-
-    if isinstance(keywords, list):
-        sources.extend(keywords)
-    elif isinstance(keywords, str):
-        sources.append(keywords)
-
-    for source in sources:
-        if not source:
-            continue
-
-        parts = re.split(r"[,;\n]+", str(source))
-
-        for part in parts:
-            feature = clean_text(part)
-            feature = re.sub(r"^[\s•\-*]+", "", feature)
-            feature = correct_spelling(feature)
-
-            if feature and feature.lower() not in [
-                item.lower() for item in combined
-            ]:
-                combined.append(feature)
-
-    return combined[:10]
-
-
-def get_category(keywords, platform):
-    if keywords:
-        return keywords[0]
-
-    if platform == "Instagram":
-        return "product discovery"
-
-    return "product features"
-
-
-def make_description(name, features, tone, version, platform):
-    feature_text = ", ".join(features)
-
-    openings = {
-        "Professional": f"{name} brings together a practical selection of product features.",
-        "Persuasive": f"Discover what makes {name} worth exploring.",
-        "Creative": f"Meet {name}, a product designed around its key features.",
-        "Friendly": f"Get to know {name} and explore what it offers.",
-        "Luxury": f"Explore {name}, with attention to its distinctive features."
-    }
-
-    opening = openings.get(tone, openings["Professional"])
-
-    if version == "Professional":
-        description = (
-            f"{opening} "
-            f"Its listed features include {feature_text}. "
-            f"Review the product specifications to understand "
-            f"whether it meets your requirements."
-        )
-
-    elif version == "Persuasive":
-        description = (
-            f"{opening} "
-            f"With features such as {feature_text}, "
-            f"{name} offers several details worth considering. "
-            f"Explore the specifications and compare your options "
-            f"to find the right product for your needs."
-        )
-
-    else:
-        description = (
-            f"Explore {name} and learn more about its product features. "
-            f"Key specifications include {feature_text}. "
-            f"Review the product information and compare its features "
-            f"when considering your options."
-        )
-
-    platform_notes = {
-        "Amazon": "Review the listing for complete specifications.",
-        "Shopify": "Explore the product information in this store.",
-        "Instagram": "Discover the product and explore its features.",
-        "General": ""
-    }
-
-    note = platform_notes.get(platform, "")
-
-    if note:
-        description += " " + note
-
-    return description
-
-
-def make_meta_description(name, features, version):
-    selected = ", ".join(features[:3])
-
-    if version == "Professional":
-        text = (
-            f"Explore {name} and its key features, including "
-            f"{selected}. Review the product details."
-        )
-
-    elif version == "Persuasive":
-        text = (
-            f"Discover {name}, explore its {selected} features, "
-            f"and see whether it suits your needs."
-        )
-
-    else:
-        text = (
-            f"Learn about {name}, its product features, "
-            f"and key specifications such as {selected}."
-        )
-
-    return text[:160].rstrip()
-
-
-def generate_results(name, details, tone, platform, keywords):
-    features = extract_features(details, keywords)
-
-    if not features:
-        features = ["Product information provided by the seller"]
-
-    category = get_category(keywords, platform)
-
-    versions = [
-        {
-            "version": "Professional",
-            "type": "Professional",
-            "seo_title": f"{name} | Product Features",
-            "meta_description": make_meta_description(
-                name, features, "Professional"
-            ),
-            "description": make_description(
-                name, features, tone, "Professional", platform
-            )
-        },
-        {
-            "version": "Persuasive",
-            "type": "Persuasive",
-            "seo_title": f"Discover {name} | {category}",
-            "meta_description": make_meta_description(
-                name, features, "Persuasive"
-            ),
-            "description": make_description(
-                name, features, tone, "Persuasive", platform
-            )
-        },
-        {
-            "version": "SEO Optimized",
-            "type": "SEO Optimized",
-            "seo_title": f"{name} - Features & Benefits",
-            "meta_description": make_meta_description(
-                name, features, "SEO Optimized"
-            ),
-            "description": make_description(
-                name, features, tone, "SEO Optimized", platform
-            )
-        }
-    ]
-
-    for result in versions:
-        result["features"] = features
-
-    return versions
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
 @app.route("/generate", methods=["POST"])
 def generate():
+
     try:
-        data = request.get_json(silent=True) or {}
+        data = request.get_json(silent=True) or request.form.to_dict()
 
-        name = clean_text(data.get("name", ""))
-        details = clean_text(data.get("details", ""))
-        tone = clean_text(data.get("tone", "Professional"))
-        platform = clean_text(data.get("platform", "General"))
-        keywords_text = clean_text(data.get("keywords", ""))
+        client = clean_text(data.get("client"))
+        goal = clean_text(data.get("goal"))
+        audience = clean_text(data.get("audience"))
+        platform = clean_text(data.get("platform"))
+        product = clean_text(data.get("product"))
+        details = clean_text(data.get("details"))
+        style = clean_text(data.get("style")) or "Professional"
+        keywords = clean_text(data.get("keywords"))
 
-        if not name:
+        if not client or not product or not audience:
             return jsonify({
-                "error": "Please enter a product name."
+                "error": "Please complete the brand name, product and target audience."
             }), 400
 
-        allowed_tones = [
-            "Professional", "Creative", "Luxury",
-            "Friendly", "Persuasive"
-        ]
+        if not goal:
+            goal = "Brand awareness"
 
-        allowed_platforms = [
-            "General", "Amazon", "Shopify", "Instagram"
-        ]
-
-        if tone not in allowed_tones:
-            tone = "Professional"
-
-        if platform not in allowed_platforms:
+        if not platform:
             platform = "General"
 
-        keywords = [
-            clean_text(item)
-            for item in re.split(r"[,;\n]+", keywords_text)
-            if clean_text(item)
-        ]
+        if not details:
+            details = product
 
-        results = generate_results(
-            name, details, tone, platform, keywords
+        if not keywords:
+            keywords = product
+
+        seo_title = f"{product} | {client}"
+
+        meta_description = (
+            f"Discover {product} from {client}. "
+            f"Explore its benefits and learn more about "
+            f"our {goal.lower()} campaign."
         )
 
-        return jsonify({"results": results})
+        key_features = [
+            item.strip()
+            for item in re.split(r"[,;\n]+", details)
+            if item.strip()
+        ]
 
-    except Exception as error:
-        print("Generation error:", repr(error))
+        if not key_features:
+            key_features = [product]
+
+        campaign_content = (
+            f"{client} presents {product}!\n\n"
+            f"Created for {audience}, this campaign focuses on "
+            f"{goal.lower()}.\n\n"
+            f"{details}\n\n"
+            f"Discover more about {product} and explore what "
+            f"{client} has to offer."
+        )
+
+        social_content = (
+            f"✨ Discover {product} from {client}!\n\n"
+            f"Made with {audience} in mind. "
+            f"Explore the benefits and discover more today.\n\n"
+            f"#{re.sub(r'[^a-zA-Z0-9]', '', client)} "
+            f"#{re.sub(r'[^a-zA-Z0-9]', '', product)} "
+            f"#Marketing"
+        )
+
+        if style.lower() == "luxury":
+            campaign_content = (
+                f"Experience {product} by {client}.\n\n"
+                f"Designed for {audience}, this campaign "
+                f"highlights quality, value and distinction.\n\n"
+                f"{details}\n\n"
+                f"Discover the experience."
+            )
+
+        elif style.lower() == "friendly":
+            campaign_content = (
+                f"Looking for something great? Meet {product} "
+                f"from {client}!\n\n"
+                f"We created this campaign with {audience} in mind.\n\n"
+                f"{details}\n\n"
+                f"Take a look and discover more!"
+            )
+
+        elif style.lower() == "creative":
+            campaign_content = (
+                f"Something new is here: {product}!\n\n"
+                f"{client} is bringing a fresh idea to {audience}.\n\n"
+                f"{details}\n\n"
+                f"Explore something different today."
+            )
+
+        elif style.lower() == "persuasive":
+            campaign_content = (
+                f"Discover why {product} from {client} "
+                f"deserves your attention.\n\n"
+                f"Created for {audience}, this campaign "
+                f"highlights the value of choosing the right solution.\n\n"
+                f"{details}\n\n"
+                f"Find out more today."
+            )
+
+        cta = "Discover more today."
+
+        if goal.lower() == "sales":
+            cta = "Explore the product and make your next move today."
+        elif goal.lower() == "lead generation":
+            cta = "Get in touch to learn more."
+        elif goal.lower() == "website traffic":
+            cta = "Visit our website to explore more."
+        elif goal.lower() == "product promotion":
+            cta = "Discover the product today."
+
+        result = {
+            "client": client,
+            "goal": goal,
+            "audience": audience,
+            "platform": platform,
+            "style": style,
+            "seo_title": seo_title,
+            "meta_description": meta_description,
+            "key_features": key_features,
+            "campaign_content": campaign_content,
+            "social_content": social_content,
+            "cta": cta,
+            "keywords": keywords
+        }
+
+        return jsonify(result)
+
+    except Exception:
+        app.logger.exception("Campaign generation failed")
 
         return jsonify({
-            "error": "Something went wrong while generating content."
+            "error": "Something went wrong while generating your campaign."
         }), 500
 
 
+# --------------------------------------------------
+# HEALTH CHECK
+# --------------------------------------------------
+
+@app.route("/health")
+def health():
+    return jsonify({
+        "status": "ok",
+        "app": "NOVA AI"
+    })
+
+
+# --------------------------------------------------
+# RUN APPLICATION
+# --------------------------------------------------
+
 if __name__ == "__main__":
-    print("NOVA AI is starting...")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )
